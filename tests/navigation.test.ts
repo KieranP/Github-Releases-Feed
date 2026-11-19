@@ -1,14 +1,17 @@
 import { describe, expect, it } from 'vitest'
 
+import { Release } from '../src/models/release.svelte'
 import { ReleaseGroup } from '../src/models/release_group.svelte'
 import { Navigation } from '../src/navigation.svelte'
 
-import type { Release } from '../src/models/release.svelte'
+import type { ReleaseObj } from '../src/github'
 
 function group(repo: string, releaseCount: number): ReleaseGroup {
   const releaseGroup = new ReleaseGroup(repo)
   for (let i = 0; i < releaseCount; i += 1) {
-    releaseGroup.releases.push({ data: { id: `${repo}-${i}` } } as Release)
+    releaseGroup.releases.push(
+      new Release({ id: `${repo}-${i}` } as ReleaseObj),
+    )
   }
   return releaseGroup
 }
