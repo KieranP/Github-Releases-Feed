@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/naming-convention */
 import { defineConfig, type OxlintConfig } from 'oxlint'
 
+// typeAware and typeCheck run on tsrs, picked up because it's installed:
+// https://oxc.rs/blog/2026-11-17-faster-type-aware-linting-with-tsrs.html
 const config: OxlintConfig = defineConfig({
   ignorePatterns: ['/node_modules', '/dist', '/*.{js,ts}'],
   plugins: ['eslint', 'oxc', 'typescript', 'import', 'promise', 'unicorn'],
