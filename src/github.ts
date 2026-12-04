@@ -84,7 +84,7 @@ const pageInfoFields = /* GraphQL */ `
 
 // isolatedDeclarations (TS9010) can't infer through the interpolations, so
 // the `: string` below is required — and no-inferrable-types objects to it.
-/* eslint-disable @typescript-eslint/no-inferrable-types */
+/* oxlint-disable typescript/no-inferrable-types */
 
 // Cache-disabled loads: whole repos, 20 a page, no manifest pass.
 export const reposFullQuery: string = /* GraphQL */ `
@@ -152,7 +152,7 @@ export const descriptionQuery: string = /* GraphQL */ `
   }
 `
 
-/* eslint-enable @typescript-eslint/no-inferrable-types */
+/* oxlint-enable typescript/no-inferrable-types */
 
 // The signed filename is `<numeric id>-<asset uuid>.<ext>`, and that uuid is
 // the permanent asset's own — so the stable URL rebuilds from the expiring one.

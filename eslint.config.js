@@ -1,7 +1,7 @@
 import eslint from '@eslint/js'
+import oxlint from 'eslint-plugin-oxlint'
 import eslintSvelte from 'eslint-plugin-svelte'
 import { defineConfig } from 'eslint/config'
-// import oxlint from 'eslint-plugin-oxlint'
 import globals from 'globals'
 import eslintTS from 'typescript-eslint'
 
@@ -99,11 +99,11 @@ export default defineConfig(
     },
   },
 
-  // TODO: Once OxLint is a bit more mature and we're sure that it picks up
-  // everything that EsLint would, then we can uncomment this, which stops
-  // EsLint from running rules that OxLint can handle
-  // {
-  //   extends: oxlint.buildFromOxlintConfigFile('./.oxlintrc.json'),
-  //   files: ['**/*.{js,ts}'],
-  // },
+  // Turns off every ESLint rule that oxlint.config.ts already runs, so each
+  // check runs once, in the faster tool. oxlint reads only the <script> block of
+  // a .svelte file, so ESLint keeps every rule there to cover the markup.
+  {
+    extends: [await oxlint.buildFromConfigFile('./oxlint.config.ts')],
+    ignores: ['**/*.svelte'],
+  },
 )

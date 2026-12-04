@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-bitwise -- lightningcss encodes targets as major << 16 */
+/* oxlint-disable eslint/no-bitwise -- lightningcss encodes targets as major << 16 */
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { defineConfig, type Plugin, type UserConfig } from 'vite'
 

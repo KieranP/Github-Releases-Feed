@@ -10,6 +10,7 @@
     "types": ["vite/client", "svelte"],
 
     // Emit
+    "declaration": true,
     "noEmit": true,
     "sourceMap": true,
 
@@ -25,9 +26,6 @@
 
     // Completeness
     "skipLibCheck": true,
-
-    // Projects
-    "composite": true,
 
     // Type Checking
     "allowUnreachableCode": false,

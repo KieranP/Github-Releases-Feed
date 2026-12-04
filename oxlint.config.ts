@@ -4,7 +4,7 @@ import { defineConfig, type OxlintConfig } from 'oxlint'
 // typeAware and typeCheck run on tsrs, picked up because it's installed:
 // https://oxc.rs/blog/2026-11-17-faster-type-aware-linting-with-tsrs.html
 const config: OxlintConfig = defineConfig({
-  ignorePatterns: ['/node_modules', '/dist', '/*.{js,ts}'],
+  ignorePatterns: ['/node_modules', '/dist'],
   plugins: ['eslint', 'oxc', 'typescript', 'import', 'promise', 'unicorn'],
   categories: {
     correctness: 'error',
@@ -76,6 +76,12 @@ const config: OxlintConfig = defineConfig({
   },
 
   overrides: [
+    {
+      files: ['*.config.ts'],
+      rules: {
+        'import/no-default-export': 'off',
+      },
+    },
     {
       files: ['**/*.svelte', '**/*.svelte.ts'],
       globals: {

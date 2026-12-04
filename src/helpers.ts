@@ -105,7 +105,7 @@ export function mergeSorted<T>(
     let high = result.length
 
     while (low < high) {
-      // eslint-disable-next-line no-bitwise
+      // oxlint-disable-next-line eslint/no-bitwise
       const mid = (low + high) >>> 1
       if (sortFn(result[mid] as T, item) <= 0) {
         low = mid + 1

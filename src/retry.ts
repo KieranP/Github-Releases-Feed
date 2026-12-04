@@ -136,7 +136,7 @@ export class RetryRunner {
     attempt: () => Promise<T | undefined>,
   ): Promise<T | undefined> {
     // Sequential by definition — backing off is the point.
-    /* eslint-disable no-await-in-loop */
+    /* oxlint-disable eslint/no-await-in-loop */
     for (let retries = 0; ; retries += 1) {
       // Set only when GitHub asked for a specific wait.
       let waitMs: number | undefined = undefined
@@ -175,7 +175,7 @@ export class RetryRunner {
       await delay(waitMs ?? backoffMs(nextRetries))
       if (this.session.isStale(sessionId)) return undefined
     }
-    /* eslint-enable no-await-in-loop */
+    /* oxlint-enable eslint/no-await-in-loop */
   }
 
   // True when the error was a 401 and the session has been torn down.

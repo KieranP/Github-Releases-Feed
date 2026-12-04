@@ -51,11 +51,12 @@ Personalized feed of GitHub releases for starred repos.
 `pnpm types` · `pnpm lint` · `pnpm format` · `pnpm test` · `pnpm build` ·
 `pnpm dev --open`
 
-`types` and `lint` each run their two `types:*`/`lint:*` tools in parallel with
-`--no-bail`: both finish, and either failing fails the script. Chaining with `;`
-kept only the second tool's exit code. `pnpm-workspace.yaml` sets
-`shellEmulator: true`, so the `**` globs in scripts expand recursively; `sh -c`
-can't reproduce them.
+`types` and `lint` run their two tools in turn and fail if either does (`s=$?`
+holds the first exit code). Don't switch to `pnpm run '/regex/'`: it runs them
+in parallel and truncates or prefixes their output. `types:svelte` wipes
+`.svelte-check` first, since `--tsgo` leaves stale copies of deleted components
+there. `shellEmulator: true` in `pnpm-workspace.yaml` makes the `**` globs in
+scripts recursive; `sh -c` can't reproduce them.
 
 ## Deploy
 
@@ -137,8 +138,11 @@ bundle.
 
 ## Gotchas
 
-- **Dual linter**: oxlint-only rules need `// oxlint-disable-next-line <rule>`;
-  a bare `// eslint-disable-next-line` errors as unused.
+- **Dual linter**: ESLint skips every rule oxlint runs, except in `.svelte`
+  files, where oxlint sees only the `<script>`. Suppress oxlint's rules with
+  `oxlint-disable` and ESLint-only ones (`naming-convention`, `svelte/*`) with
+  `eslint-disable`; in `.svelte` files `eslint-disable` covers both. oxlint
+  override globs match at any depth, hence `*.config.ts`, not `*.ts`.
 - **`isolatedDeclarations`**: an exported `const` built from a template literal
   with `${...}` can't be inferred (TS9010) and needs `: string` — which is why
   the query constants are annotated and `no-inferrable-types` is off there.
