@@ -53,10 +53,19 @@ Personalized feed of GitHub releases for starred repos.
 
 `types` and `lint` run their two tools in turn and fail if either does (`s=$?`
 holds the first exit code). Don't switch to `pnpm run '/regex/'`: it runs them
-in parallel and truncates or prefixes their output. `types:svelte` wipes
-`.svelte-check` first, since `--tsgo` leaves stale copies of deleted components
-there. `shellEmulator: true` in `pnpm-workspace.yaml` makes the `**` globs in
-scripts recursive; `sh -c` can't reproduce them.
+in parallel and truncates or prefixes their output. `shellEmulator: true` in
+`pnpm-workspace.yaml` makes the `**` globs in scripts recursive; `sh -c` can't
+reproduce them.
+
+`tsrs` is the only TypeScript 7 here, and `svelte-check --tsgo` runs on it too.
+Both read `.svelte` files through `@sveltejs/ts-content-mapper`, registered
+under the top-level `contentMappers` in `tsconfig.json`; inside
+`compilerOptions` it is an unknown option. Mappers only run when opted into:
+`--runExternalCode` for `tsrs`, and for `oxlint`, which has no flag of its own,
+`process.env.TSRS_LINT_RUN_EXTERNAL_CODE` set in `oxlint.config.ts`. Its `env`
+key won't do: that declares globals. `svelte-check` adds the Svelte compiler and
+CSS diagnostics that `tsrs` lacks. `typescript` stays on 6 for ESLint:
+typescript-eslint's `tsrs` backend can't parse `.svelte`.
 
 ## Deploy
 

@@ -195,8 +195,10 @@
         toggleIgnored('ignoredRepos')
       }}
       type="button"
-      >{release.isIgnoredRepo ? 'Unignore' : 'Ignore'} all releases from this repo</button
     >
+      {release.isIgnoredRepo ? 'Unignore' : 'Ignore'} all releases from this
+      repo
+    </button>
 
     {#if !release.isIgnoredRepo}
       <button
@@ -204,8 +206,9 @@
           toggleIgnored('ignoredPrereleases')
         }}
         type="button"
-        >{prereleasesIgnored ? 'Unignore' : 'Ignore'} prereleases from this repo</button
       >
+        {prereleasesIgnored ? 'Unignore' : 'Ignore'} prereleases from this repo
+      </button>
     {/if}
   </div>
 
@@ -213,8 +216,10 @@
     <a
       href={data.url}
       rel="noopener noreferrer"
-      target="_blank">{title}</a
+      target="_blank"
     >
+      {title}
+    </a>
 
     {#if data.isPrerelease}
       <span class="pill status">Prerelease</span>
@@ -223,8 +228,7 @@
 
   {#if release.shouldDisplayDescription}
     <div
-      class="description"
-      class:truncated={release.descriptionIsTruncated}
+      class={['description', { truncated: release.descriptionIsTruncated }]}
       {@attach observeSize}
     >
       {#if data.descriptionHTML !== undefined}
@@ -240,8 +244,10 @@
       <div class="expand_description">
         <button
           onclick={expandDescription}
-          type="button">Read more</button
+          type="button"
         >
+          Read more
+        </button>
       </div>
     {/if}
   {/if}
@@ -252,10 +258,7 @@
         {const secondary = $derived(
           languageNode.id !== repo.primaryLanguage?.id,
         )}
-        <div
-          class="pill lang"
-          class:secondary
-        >
+        <div class={['pill lang', { secondary }]}>
           {languageNode.name}
         </div>
       {/each}

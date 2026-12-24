@@ -23,8 +23,10 @@
           onclick={(): void => {
             ondismisstoast(toast.key)
           }}
-          type="button">&#10005;</button
+          type="button"
         >
+          &#10005;
+        </button>
       </div>
     {/each}
   </div>

@@ -75,6 +75,13 @@
   },
   "lsp": {
     "oxlint": {
+      // tsrs-lint loads the Svelte content mapper only with this set, so the
+      // type check can resolve .svelte imports.
+      "binary": {
+        "env": {
+          "TSRS_LINT_RUN_EXTERNAL_CODE": "1"
+        }
+      },
       "initialization_options": {
         "settings": {
           "run": "onType",

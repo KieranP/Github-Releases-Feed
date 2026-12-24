@@ -1,6 +1,12 @@
 /* eslint-disable @typescript-eslint/naming-convention */
 import { defineConfig, type OxlintConfig } from 'oxlint'
 
+declare const process: { env: { TSRS_LINT_RUN_EXTERNAL_CODE?: string } }
+
+// tsrs only runs the tsconfig's content mappers when this is set, and oxlint has
+// no option for it. Its own `env` key declares globals, not process variables.
+process.env.TSRS_LINT_RUN_EXTERNAL_CODE = '1'
+
 // typeAware and typeCheck run on tsrs, picked up because it's installed:
 // https://oxc.rs/blog/2026-11-17-faster-type-aware-linting-with-tsrs.html
 const config: OxlintConfig = defineConfig({

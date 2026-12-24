@@ -186,15 +186,19 @@
       onclick={(): void => {
         ondebug()
       }}
-      type="button">Debug</button
+      type="button"
     >
+      Debug
+    </button>
 
     <button
       onclick={(): void => {
         onclearcache()
       }}
-      type="button">Clear Cache</button
+      type="button"
     >
+      Clear Cache
+    </button>
 
     {#if settings.githubToken}
       <button
@@ -202,8 +206,10 @@
           onlogout()
           popoverElement?.hidePopover()
         }}
-        type="button">Logout</button
+        type="button"
       >
+        Logout
+      </button>
     {/if}
   </div>
 </div>

@@ -54,7 +54,7 @@ Settings popover controls:
 pnpm install
 pnpm dev --open
 
-pnpm types    # tsc + svelte-check
+pnpm types    # tsrs + svelte-check
 pnpm lint     # oxlint + eslint
 pnpm format
 pnpm test

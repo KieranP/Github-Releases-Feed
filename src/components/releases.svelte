@@ -45,8 +45,7 @@
       {const hiddenCount = $derived(group.releases.length - 1)}
 
       <div
-        class="release_group"
-        class:selected={navigation.isSelected(group)}
+        class={['release_group', { selected: navigation.isSelected(group) }]}
         data-group-key={group.key}
       >
         {#each visibleReleases as release (release.data.id)}

@@ -28,8 +28,10 @@
 
     <button
       disabled={!token}
-      type="submit">Load</button
+      type="submit"
     >
+      Load
+    </button>
   </form>
 
   <div>
@@ -87,14 +89,17 @@
         to allow only read-only access to the repositories you have starred.
       </p>
       <p>
-        This service is also open-sourced, available <a
+        This service is also open-sourced, available
+        <a
           href="https://github.com/KieranP/Github-Releases-Feed"
           rel="noopener noreferrer"
-          target="_blank">here</a
-        >. So you can examine exactly what the service does should you continue
-        to have questions about security. You can download and run the service
-        locally. And you can make changes to enhance the service should you wish
-        (we'd love a Pull Request that improves performance).
+          target="_blank"
+        >
+          here
+        </a>. So you can examine exactly what the service does should you
+        continue to have questions about security. You can download and run the
+        service locally. And you can make changes to enhance the service should
+        you wish (we'd love a Pull Request that improves performance).
       </p>
     </details>
 
@@ -104,11 +109,14 @@
     >
       <summary>How do I generate a Github Personal Access Token?</summary>
       <p>
-        Start by creating a <a
+        Start by creating a
+        <a
           href="https://github.com/settings/personal-access-tokens/new?name=Github+Releases+Feed&expires_in=none&starring=read"
           rel="noopener noreferrer"
-          target="_blank">Fine-grained Personal Access Token</a
-        >. Replace whatever value you want for the token name and expiration.
+          target="_blank"
+        >
+          Fine-grained Personal Access Token
+        </a>. Replace whatever value you want for the token name and expiration.
         Under "Permissions > Account > Starring", ensure that permission is set
         to "Access: Read-only". Leave all other settings as their default. Click
         "Generate token". Then copy the resulting token into the box above and
